@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>TRANSKRIPTA</title>
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="theme-color" content="#450a0a">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="TRANSKRIPTA">
+    <link rel="icon" href="icon.png">
+    <link rel="apple-touch-icon" href="icon.png">
+
+    <style>
+        html, body { margin: 0; height: 100%; overflow: hidden; background: #450a0a; }
+
+        iframe {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100vh; height: 100dvh;
+            border: none; display: block; box-sizing: border-box;
+            padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inset-bottom);
+        }
+
+        /* Layar pembuka, hilang sendiri begitu aplikasi termuat */
+        #buka {
+            position: fixed; inset: 0; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center;
+            gap: 22px; padding: 24px; box-sizing: border-box; text-align: center; color: #fff; font: 500 16px/1.6 system-ui, sans-serif;
+            background: linear-gradient(140deg, #450a0a, #991b1b); transition: opacity .4s;
+        }
+        #buka.hilang { opacity: 0; pointer-events: none; }
+        .gel { display: flex; align-items: center; gap: 7px; height: 80px; }
+        .gel i { width: 9px; height: 80px; border-radius: 5px; background: #fff; transform: scaleY(.2); animation: g 1.1s ease-in-out infinite alternate; }
+        .gel i:nth-child(even) { background: #fecaca; }
+        .gel i:nth-child(2) { animation-delay: -.7s; } .gel i:nth-child(3) { animation-delay: -.3s; }
+        .gel i:nth-child(4) { animation-delay: -.9s; } .gel i:nth-child(5) { animation-delay: -.5s; }
+        @keyframes g { to { transform: scaleY(1); } }
+        @media (prefers-reduced-motion: reduce) { .gel i { animation: none; transform: scaleY(.6); } }
+    </style>
+</head>
+
+<body>
+
+    <div id="buka" role="status">
+        <div class="gel" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        <div id="pesan">Membuka TRANSKRIPTA…</div>
+    </div>
+
+    <script>
+        // GANTI teks di antara tanda kutip dengan alamat Web app dari Apps Script (berakhiran /exec).
+        // Jangan pernah menaruh kunci Gemini atau password di file ini: isi GitHub bisa dibaca siapa saja.
+        var ALAMAT = 'https://script.google.com/macros/s/AKfycbw7KVw58uFALu65eEPCWkuF37WUShX9FaOVEX7lUeRQzDsyVl_ncYNjcUYyZjHb7_nwCg/exec';
+
+        (function () {
+            var buka = document.getElementById('buka'), pesan = document.getElementById('pesan');
+            ALAMAT = ALAMAT.trim();
+            if (!/^https:\/\/script\.google\.com\/.+\/exec$/.test(ALAMAT)) {
+                document.querySelector('.gel').remove();
+                pesan.textContent = 'Alamat aplikasi belum diisi. Buka index.html di GitHub, lalu isi ALAMAT dengan alamat Web app yang berakhiran /exec.';
+                return;
+            }
+            var f = document.createElement('iframe');
+            f.title = 'TRANSKRIPTA';
+            f.allow = 'autoplay; fullscreen; clipboard-read; clipboard-write';
+            f.onload = function () { buka.className = 'hilang'; };
+            f.src = ALAMAT;
+            document.body.appendChild(f);
+            setTimeout(function () { pesan.textContent = 'Masih memuat. Kalau lama, periksa koneksi internetmu.'; }, 15000);
+        })();
+    </script>
+
+</body>
+
+</html>
